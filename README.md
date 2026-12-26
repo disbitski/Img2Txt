@@ -2,7 +2,11 @@
 
 **Right-click an image in Windows 11 File Explorer. Copy the text. Paste it anywhere.**
 
-Ever copy a paragraph from a screenshot and have to delete a line break after every few words? Img2Txt uses the OCR built into Windows to read the text offline, then joins wrapped lines before copying it to your clipboard.
+I missed the old Windows right-click menu. When Windows 11 changed it, I found myself clicking **Show more options** almost every time. And when I got there, the full menu was bloated with commands I rarely used.
+
+I wanted the basics back in plain sight: **Copy, Paste, Rename, Delete, and Properties**, with room for tools I actually use, like **7-Zip**. That's what the default Img2Txt install gives me. It brings back the classic menu and trims the clutter. The commands you see depend on what you right-click, what's on your clipboard, and which apps you have installed.
+
+For screenshots, I added one more command: **Img2Txt - Copy All Text**. It uses the OCR built into Windows to read the image offline, then joins wrapped lines so I can paste a paragraph without fixing every line break.
 
 <p align="center">
   <img src="docs/context-menu.png" width="420" alt="The simplified right-click menu with Img2Txt - Copy All Text highlighted">
