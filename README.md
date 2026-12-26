@@ -1,8 +1,8 @@
 # Img2Txt
 
-**Right-click any image. Copy all its text. Paste it anywhere.**
+**Right-click an image in Windows 11 File Explorer. Copy the text. Paste it anywhere.**
 
-macOS lets you grab the text out of a screenshot. Img2Txt puts that one click away in Windows 11 File Explorer, and tidies up the right-click menu while it's there.
+Ever copy a paragraph from a screenshot and have to delete a line break after every few words? Img2Txt uses the OCR built into Windows to read the text offline, then joins wrapped lines before copying it to your clipboard.
 
 <p align="center">
   <img src="docs/context-menu.png" width="420" alt="The simplified right-click menu with Img2Txt - Copy All Text highlighted">
@@ -10,19 +10,18 @@ macOS lets you grab the text out of a screenshot. Img2Txt puts that one click aw
 
 ## What you get
 
-- **One-click text copy.** Choose **Img2Txt - Copy All Text**, see "Text Copied", and paste.
-- **Real sentences, not chopped-up lines.** Wrapped lines are rejoined into paragraphs. Headings, lists, columns and code keep their line breaks.
-- **Private and offline.** It uses the text recognition built into Windows. Your images never leave your PC.
-- **A cleaner right-click menu.** No more "Show more options", and far less clutter.
-- **Tiny.** One 19 KB program that runs only when you click it. No administrator rights needed.
+- **Copy from File Explorer.** Choose **Img2Txt - Copy All Text**. When you see **Text Copied**, paste wherever you're working. If Windows finds no text, Img2Txt leaves your clipboard alone.
+- **Fewer broken lines.** Img2Txt uses spacing and word positions to tell wrapped text from headings, lists, columns and code. It can also correct some punctuation in paragraphs, so check the result when exact wording matters.
+- **Local recognition.** Img2Txt doesn't upload your images or require a cloud account.
+- **Small and on demand.** The 19 KB program runs only when you use it. No administrator rights needed.
 
 ## Install
 
-1. Download this repository (**Code > Download ZIP**) and extract it.
-2. Double-click **`Install.cmd`**.
-3. Press **Y** when it offers to restart File Explorer.
+Download this repository (**Code > Download ZIP**) and extract it. The included app is built for **Windows 11 x64** and needs at least one Windows OCR language installed.
 
-To keep your current right-click menu and add only the Img2Txt entry, run this in the extracted folder instead:
+**To simplify the menu too**, double-click **`Install.cmd`**. This switches to the full right-click menu and [hides several commands](#what-the-menu-cleanup-changes) across your Windows account, including on other files and folders. Let any file transfers finish before pressing **Y** to restart File Explorer. This closes open Explorer windows.
+
+**To keep your current menu** and add only the Img2Txt entry, run this in the extracted folder instead:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\install.ps1 -KeepMenu
@@ -32,7 +31,7 @@ With `-KeepMenu`, Windows 11 puts Img2Txt under **Show more options** (or **Shif
 
 ## Uninstall
 
-Double-click **`Uninstall.cmd`**. It removes Img2Txt and restores the original menu.
+Double-click **`Uninstall.cmd`** to remove Img2Txt and undo its menu changes. If you enabled menu cleanup, choose **Y** to restart File Explorer and see the changes.
 
 ## What the menu cleanup changes
 
@@ -55,9 +54,11 @@ To choose what gets hidden, edit the lists at the top of [`simplify-menu.ps1`](s
 
 ## Formats and accuracy
 
-Works with PNG, JPG, BMP, GIF, TIFF and WebP, plus HEIC and AVIF if Windows has the codecs installed. PNG and JPG are the ones that have been tested.
+Img2Txt adds a menu entry for PNG, JPG, JPEG, JFIF, BMP, GIF, TIFF, TIF, WebP, HEIC and AVIF. Windows needs a compatible decoder for the format. PNG and JPG are the ones that have been tested.
 
-Ordinary text reads well, including dark mode, rotated photos and transparent images. Windows' text recognition is weaker on symbols, numbers and very small print, so double-check figures and code. It reads the languages you have installed in Windows.
+Select one file at a time. For a multipage TIFF, Img2Txt reads every page. For an animated GIF or other multi-frame format, it reads only the first frame.
+
+Ordinary text reads well, including dark mode, rotated photos and transparent images. Windows' text recognition is weaker on symbols, numbers and very small print, so double-check figures and code. Img2Txt uses the Windows OCR languages installed on your PC. If none are available, add one in **Settings > Time & language > Language & region**.
 
 ## How it works
 
@@ -69,4 +70,13 @@ Ordinary text reads well, including dark mode, rotated photos and transparent im
 | [`simplify-menu.ps1`](simplify-menu.ps1) | Switches to the full menu and hides the clutter; `-Undo` reverses it |
 | [`build.ps1`](build.ps1) | Rebuilds `Img2Txt.exe` with the C# compiler included in Windows (needs the Windows SDK) |
 
-Built with [Claude Code](https://claude.com/claude-code).
+## License
+
+Img2Txt original project code is available under the [MIT License](LICENSE).
+Copyright (c) 2026 Dave Isbitski.
+
+Third-party components retain their own licenses and notices. The MIT license
+does not cover third-party artwork, content, names, logos, or trademarks shown
+in screenshots or referenced by the app, including Microsoft Windows content.
+Those remain with their respective owners; this repository does not grant
+permission to reuse them.
