@@ -17,7 +17,7 @@ For screenshots, I added one more command: **Img2Txt - Copy All Text**. It uses 
 - **Copy from File Explorer.** Choose **Img2Txt - Copy All Text**. When you see **Text Copied**, paste wherever you're working. If Windows finds no text, Img2Txt leaves your clipboard alone.
 - **Fewer broken lines.** Img2Txt uses spacing and word positions to tell wrapped text from headings, lists, columns and code. It can also correct some punctuation in paragraphs, so check the result when exact wording matters.
 - **Local recognition.** Img2Txt doesn't upload your images or require a cloud account.
-- **Small and on demand.** The 19 KB program runs only when you use it. No administrator rights needed.
+- **Small and on demand.** The 70 KB program runs only when you use it. No administrator rights needed.
 
 ## Install
 
