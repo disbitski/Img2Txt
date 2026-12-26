@@ -25,6 +25,7 @@ foreach ($ext in $exts) {
     if (-not $Uninstall) {
         New-Item "$key\command" -Force | Out-Null
         Set-ItemProperty $key -Name 'MUIVerb' -Value 'Img2Txt - Copy All Text'
+        Set-ItemProperty $key -Name 'Icon' -Value "`"$exe`",0"
         # One image at a time: several at once would overwrite each other's clipboard text.
         Set-ItemProperty $key -Name 'MultiSelectModel' -Value 'Single'
         Set-ItemProperty "$key\command" -Name '(default)' -Value "`"$exe`" `"%1`""

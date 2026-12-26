@@ -8,6 +8,7 @@ if (-not $winmd) { throw 'Windows SDK not found (no UnionMetadata\10.*\Windows.w
 
 & "$fw\csc.exe" /nologo /target:winexe /platform:x64 /optimize+ `
     "/out:$PSScriptRoot\Img2Txt.exe" `
+    "/win32icon:$PSScriptRoot\Img2Txt.ico" `
     "/r:$fw\System.Runtime.dll" `
     "/r:$fw\System.Runtime.InteropServices.WindowsRuntime.dll" `
     "/r:$fw\System.Runtime.WindowsRuntime.dll" `
